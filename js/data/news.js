@@ -1,6 +1,6 @@
 /* 每日要闻数据，由 tools/fetch_news.py 自动生成（多源真实搜索 + 大模型整理）。 */
 window.NEWS_DATA = {
-  "updated": "2026-11-27",
+  "updated": "2026-11-28",
   "items": [
     {
       "group": "credit",
@@ -13,21 +13,30 @@ window.NEWS_DATA = {
     },
     {
       "group": "credit",
-      "title": "财税信贷工具箱——促消费系列二",
-      "source": "新浪财经",
-      "date": "2026-11-27",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOV0RtQlRaUkpGNmNDY2kzSDZ2Yk5zQXBMa1pCbmlwSlFDNjZyRUdDbmJDUUxTWmNrcDFEaXFpdHByaDdPV2ZSRm1xeG96OVAwaU5JSW1NZ1FlY21WeHJabjdhWTFGY1c0R0dWaE1PTHIwbHVONDE3aklSd2c4OWVRNzdxVGZCeHlEWHc?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "summary": "2026-11-27 财税信贷工具箱——促消费系列二  新浪财经",
-      "content": "2026-11-27 财税信贷工具箱——促消费系列二  新浪财经"
+      "title": "普惠贷款已达38.5万亿，大行下沉“抢客”份额近半，中小银行如何脱困？",
+      "source": "21世纪经济报道",
+      "date": "2026-11-19",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQOGNjQVNtcWNWeTBaNWhEa0d3SWdRX3l1WDZRdjdhdEp5VEUxcURrWnJyNnRUOFE4T25fVm82eGxaTVJZeXJESVVaLXFiOU5WRldSVDlFamdQTmc2a3dSYzV6UmhjM21GekNQRE12dG8teDVsNWczMmI4QTBHU0p4a1ZSNkM5cDFVeWNQc0loOA?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "summary": "2026-11-19 普惠贷款已达38.5万亿，大行下沉“抢客”份额近半，中小银行如何脱困？  21财经",
+      "content": "2026-11-19 普惠贷款已达38.5万亿，大行下沉“抢客”份额近半，中小银行如何脱困？  21财经"
     },
     {
       "group": "credit",
-      "title": "多地密集清退“空壳”融担公司，银行收紧合作名单，融担助贷模式日趋合规",
-      "source": "财联社",
+      "title": "贷款市场报价利率保持稳定",
+      "source": "中国经济网",
       "date": "2026-11-25",
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE94d1VLU1JEbFZCa1VObGU1V19MSWtqMWdqMFF0QTVSVVJZWW9KOUdSN1MyaUdndkNqd2RyWE5QdzhxR3JpUG8ydQ?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "summary": "2026-11-25 多地密集清退“空壳”融担公司，银行收紧合作名单，融担助贷模式日趋合规  财联社",
-      "content": "2026-11-25 多地密集清退“空壳”融担公司，银行收紧合作名单，融担助贷模式日趋合规  财联社"
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE42NnY2MGpVQkRSZEVpOGdjTnhKZmU2dFJtTzFqamlRaUlCc3hqVWM1cmRiNVRZcmJBVDFJTWFCQWR4aXh0S1NPa0pZRUJxczR1RjJqbWxwVlB5RFJIejJNaGdMaHM4NVpIZDlj?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "summary": "2026-11-25 贷款市场报价利率保持稳定  中国经济网",
+      "content": "2026-11-20 2026年11月20日贷款市场报价利率（LPR）  Sohu"
+    },
+    {
+      "group": "credit",
+      "title": "主要政策利率换锚后首期LPR出炉 1年期3.0%，5年期以上3.5%",
+      "source": "新浪新闻_手机新浪网",
+      "date": "2026-11-22",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNb2JyLUlKN1dVQTlCYzJSQUpmUHd4TTZSTWVzN1hlWGZDY0F2TkxxUEtpZGI0b1RzSl9xTkRXYUs3SW9LWGhvNWg0TVQ3NTNBVnhLM1RYZjdoOTFIWlZlNWt4bmZ0ZmJMOGhZMGlSeklqbV9YdEROVGJuaHFaVkFNM3MxUGJJREItWXVINEJZVHdBYXQ1RF81SkdaRUJicUdDQjhSbFlqeVJPdUNhblJ4MHltRXB5QVFHdkw4WkQ0VWxOTUp1VVdsdE1POFN2dw?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "summary": "2026-11-22 主要政策利率换锚后首期LPR出炉 1年期3.0%，5年期以上3.5%  新浪新闻_手机新浪网",
+      "content": "2026-11-22 主要政策利率换锚后首期LPR出炉 1年期3.0%，5年期以上3.5%  新浪新闻_手机新浪网"
     },
     {
       "group": "property",
@@ -49,30 +58,30 @@ window.NEWS_DATA = {
     },
     {
       "group": "property",
-      "title": "11月第4周北京门头沟新房价格38565元/平，环比上周持平",
+      "title": "11月第4周东莞厚街新房价格13609元/平，环比上周持平",
       "source": "房天下",
       "date": "2026-11-23",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5EcnpqRnNNeXh2U0NSaXhhVUN6MWhHSmU1ZHB6WVRTN2lZX3hBOVRmV1o3Z2RWRzJxWXM1Y1ZpVmQ2aUhOcmtKNmpPaEZvUFR6RTVRaDFadGg0Zw?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "summary": "2026-11-23 11月第4周北京门头沟新房价格38565元/平，环比上周持平  房天下",
-      "content": "2026-11-23 11月第4周北京门头沟新房价格38565元/平，环比上周持平  房天下"
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9DWldPNG1kMUl2VjNaOV9tWnNXRGU5bEQ1Q2ZERlZyN3ZQTkJwX3hYWEphOVVJUU83Y29SWF9wSVhUaWM3QnQ3M25HVEJmWVM1bVpsdkdwdWQ1cVpUS0Z1bg?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "summary": "2026-11-23 11月第4周东莞厚街新房价格13609元/平，环比上周持平  房天下",
+      "content": "2026-11-23 11月第4周东莞厚街新房价格13609元/平，环比上周持平  房天下"
     },
     {
       "group": "credit",
-      "title": "普惠贷款已达38.5万亿，大行下沉\"抢客\"份额近半，中小银行如何脱困？",
-      "source": "新浪财经",
-      "date": "2026-11-19",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5uc2M4VFNES3hRWXBxajVjb2FaYlFNY3MtakQ0NmNoREpQRldCcnlWbkxGN3NCUHFOcmRGOGctSkVUcFNhN2NEdDJNdEp3bGxvcDdlSnJRbktNUjA5bTJxVy1lejNGYU9ZNDFfT2ZIbHplcndNNE5Oeg?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "summary": "2026-11-19 普惠贷款已达38.5万亿，大行下沉\"抢客\"份额近半，中小银行如何脱困？  新浪财经",
-      "content": "2026-11-19 普惠贷款已达38.5万亿，大行下沉\"抢客\"份额近半，中小银行如何脱困？  新浪财经"
+      "title": "首套房贷贴息落地超一月，100 万贷款最多省近 5 万，这些门槛要记牢",
+      "source": "腾讯新闻",
+      "date": "2026-11-23",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE91bGpjZ2tDa3RSX0twYkF5T0ZCeHRBVC1jMGxPWTZNMXJFZldKYnRiaWxVRmotS3g5Q1FmcWZUYkx0UTF4aWRiQnhnVlBTdDkxT0ZRWUNB?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "summary": "2026-11-23 首套房贷贴息落地超一月，100 万贷款最多省近 5 万，这些门槛要记牢  腾讯新闻",
+      "content": "2026-11-23 首套房贷贴息落地超一月，100 万贷款最多省近 5 万，这些门槛要记牢  腾讯新闻"
     },
     {
       "group": "credit",
-      "title": "贷款市场报价利率保持稳定",
-      "source": "中国经济网",
-      "date": "2026-11-26",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE42NnY2MGpVQkRSZEVpOGdjTnhKZmU2dFJtTzFqamlRaUlCc3hqVWM1cmRiNVRZcmJBVDFJTWFCQWR4aXh0S1NPa0pZRUJxczR1RjJqbWxwVlB5RFJIejJNaGdMaHM4NVpIZDlj?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "summary": "2026-11-26 贷款市场报价利率保持稳定  中国经济网",
-      "content": "2026-11-26 贷款市场报价利率保持稳定  中国经济网"
+      "title": "【读财报】三季度券商普惠金融规模稳增：中信证券、中金公司等领跑同业",
+      "source": "东方财富",
+      "date": "2026-11-27",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBoOGgycURNbTdxaEVfa055WjlKOC1CbEM2OEF4U0JJMWVCcm1aaGRlSm5HeU9PRTN3ZlROVmhfUTdYSXBCaTk0Z2E4SkpWcW1HYnZvMkE4V1FCallpM0otUC1PNUtGdw?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "summary": "2026-11-27 【读财报】三季度券商普惠金融规模稳增：中信证券、中金公司等领跑同业  东方财富",
+      "content": "2026-11-27 【读财报】三季度券商普惠金融规模稳增：中信证券、中金公司等领跑同业  东方财富"
     },
     {
       "group": "credit",
@@ -82,15 +91,6 @@ window.NEWS_DATA = {
       "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE4ySEtZTS00b3JEdm5PS2tkaDJOTXlYZC1vTHA2a1dMbFppSnoyQWdJZzM0TWQ1UFRWcWJUb25fOVE1dGhxTGc?oc=5&hl=en-US&gl=US&ceid=US:en",
       "summary": "2026-11-17 消费贷ABS前三季度发行量同比降两成至3119亿元，资产供给收缩或是主因  财联社电报",
       "content": "2026-11-17 消费贷ABS前三季度发行量同比降两成至3119亿元，资产供给收缩或是主因  财联社电报"
-    },
-    {
-      "group": "property",
-      "title": "11月上半月：深圳二手房成交增长15%",
-      "source": "21世纪经济报道",
-      "date": "2026-11-16",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNR081M2g4TzlYZURUM3BpUmtVSXJFRDRLMkRNbzVaSDFLQ2ZSekNGeWlQY24zMUFaSXJxNUdobEEzNU83VTE0cHFsZl84ZmNYQ001X2hkakRCYmxIX1RMUktNLVNJYl85VkM1MHB2TXVFZk1BaDNyczA2dlNLNXREbEVHd3V0ZXRoTnk3RWJoWQ?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "summary": "2026-11-16 11月上半月：深圳二手房成交增长15%  21财经",
-      "content": "2026-11-16 11月上半月：深圳二手房成交增长15%  21财经"
     }
   ]
 };
