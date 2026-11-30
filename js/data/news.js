@@ -1,15 +1,15 @@
 /* 每日要闻数据，由 tools/fetch_news.py 自动生成（多源真实搜索 + 大模型整理）。 */
 window.NEWS_DATA = {
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "items": [
     {
       "group": "credit",
-      "title": "信用贷最高1000万！天门金融监管护航促消费- 湖北日报新闻客户端",
-      "source": "湖北日报传媒集团",
+      "title": "2026年11月20日贷款市场报价利率（LPR）",
+      "source": "搜狐",
       "date": "2026-11-20",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5JbHd4NUw0NnpNZFNGbGYxZW9pdmZtNWhTT2pjRWloa1pOMjV3bkRIaVNmQ2hQVVZ5X05CVXBYNWg2bDVZbEVDN3BvZ0xqNVh2N3Y1Nm9Dd2s?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "summary": "2026-11-20 信用贷最高1000万！天门金融监管护航促消费- 湖北日报新闻客户端  湖北日报传媒集团",
-      "content": "2026-11-20 信用贷最高1000万！天门金融监管护航促消费- 湖北日报新闻客户端  湖北日报传媒集团"
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9wMG1uQlpVTFVWdkt3Y3JqQVZHV25rbmhiOUdxQ3lHZTRDNXc5eERZVllvMm9sU3BPVFEtVXpTbk54Z1VtdVpyT2FIQnljMVd6ZzIwWA?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "summary": "2026-11-20 2026年11月20日贷款市场报价利率（LPR）  Sohu",
+      "content": "2026-11-20 2026年11月20日贷款市场报价利率（LPR）  Sohu"
     },
     {
       "group": "credit",
@@ -22,21 +22,30 @@ window.NEWS_DATA = {
     },
     {
       "group": "credit",
-      "title": "贷款市场报价利率保持稳定",
-      "source": "中国经济网",
-      "date": "2026-11-25",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE42NnY2MGpVQkRSZEVpOGdjTnhKZmU2dFJtTzFqamlRaUlCc3hqVWM1cmRiNVRZcmJBVDFJTWFCQWR4aXh0S1NPa0pZRUJxczR1RjJqbWxwVlB5RFJIejJNaGdMaHM4NVpIZDlj?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "summary": "2026-11-25 贷款市场报价利率保持稳定  中国经济网",
-      "content": "2026-11-20 2026年11月20日贷款市场报价利率（LPR）  Sohu"
+      "title": "澳大利亚央行称金融系统面临的运营中断风险在上升",
+      "source": "环球市场播报",
+      "date": "2026-11-30",
+      "url": "https://finance.sina.com.cn/stock/usstock/c/2026-11-30/doc-inkanstk8000000.shtml",
+      "summary": "2026-11-30 澳大利亚央行一位高级官员表示，澳大利亚金融系统正面临很高的运营中断风险，而就在几周前一次微软软件故障导致全球许多公司运营中断。",
+      "content": "澳大利亚央行一位高级官员表示，澳大利亚金融系统正面临很高的运营中断风险，而就在几周前一次微软软件故障导致全球许多公司运营中断。 金融稳定副主管Clare Noone周一在悉尼讲话称，风险在加剧，“金融体系随着技术进步而发展，并变得更加相互关联，更加依赖共同的基础设施和服务提供商。” 这一警告凸显出，随着更多关键业务转移到共享数字基础设施，银行和其他金融机构面临日益严重的脆弱性。对云计算、第三方技术提供商和人工智能的过度依赖意味着，一家主要供应商的故障或网络攻击可能迅速蔓延，进而威胁到整个金融系统的正常运作。 Noone说道，本月微软365服务中断是一个典型例子，这个澳大利亚以外的运营冲击影响波及了多个行业，尽管最终造成的实质性破坏有限。她指出，人工智能的快速普及、网络攻击以及气候引发的极端天气事件都是加剧风险的因素。 责任编辑：陈钰嘉 24小时滚动播报最新的财经资讯和视频，更多粉丝福利扫描二维码关注（sinafinance） 新浪财经意见反馈留言板 新浪简介|广告服务|About Sina 联系我们|招聘信息|通行证注册 产品答疑|网站律师|SINA English Copyright © 1996-2026 SINA Corporation All Rights Reserved 新浪公司 版权所有"
     },
     {
       "group": "credit",
-      "title": "主要政策利率换锚后首期LPR出炉 1年期3.0%，5年期以上3.5%",
-      "source": "新浪新闻_手机新浪网",
-      "date": "2026-11-22",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNb2JyLUlKN1dVQTlCYzJSQUpmUHd4TTZSTWVzN1hlWGZDY0F2TkxxUEtpZGI0b1RzSl9xTkRXYUs3SW9LWGhvNWg0TVQ3NTNBVnhLM1RYZjdoOTFIWlZlNWt4bmZ0ZmJMOGhZMGlSeklqbV9YdEROVGJuaHFaVkFNM3MxUGJJREItWXVINEJZVHdBYXQ1RF81SkdaRUJicUdDQjhSbFlqeVJPdUNhblJ4MHltRXB5QVFHdkw4WkQ0VWxOTUp1VVdsdE1POFN2dw?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "summary": "2026-11-22 主要政策利率换锚后首期LPR出炉 1年期3.0%，5年期以上3.5%  新浪新闻_手机新浪网",
-      "content": "2026-11-22 主要政策利率换锚后首期LPR出炉 1年期3.0%，5年期以上3.5%  新浪新闻_手机新浪网"
+      "title": "【读财报】三季度券商普惠金融规模稳增：中信证券、中金公司等领跑同业",
+      "source": "东方财富",
+      "date": "2026-11-27",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBoOGgycURNbTdxaEVfa055WjlKOC1CbEM2OEF4U0JJMWVCcm1aaGRlSm5HeU9PRTN3ZlROVmhfUTdYSXBCaTk0Z2E4SkpWcW1HYnZvMkE4V1FCallpM0otUC1PNUtGdw?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "summary": "2026-11-27 【读财报】三季度券商普惠金融规模稳增：中信证券、中金公司等领跑同业  东方财富",
+      "content": "2026-11-27 【读财报】三季度券商普惠金融规模稳增：中信证券、中金公司等领跑同业  东方财富"
+    },
+    {
+      "group": "property",
+      "title": "楼市大变天！十年从未出现的反常现象，新房彻底干不过二手房",
+      "source": "腾讯新闻",
+      "date": "2026-11-24",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB3OXM2dXJ6S2RJYko2ekdRU1J4YkFzeTN6aG9mS1VTQjFZU3R1alB2STh4UGI1RjNkdndCWFVzbEMwaUxhYi0tS0ptajFqai1KbXA4OVF3?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "summary": "2026-11-24 楼市大变天！十年从未出现的反常现象，新房彻底干不过二手房  腾讯新闻",
+      "content": "2026-11-24 楼市大变天！十年从未出现的反常现象，新房彻底干不过二手房  腾讯新闻"
     },
     {
       "group": "property",
@@ -49,15 +58,6 @@ window.NEWS_DATA = {
     },
     {
       "group": "property",
-      "title": "2026楼市走势已定！用租售比看懂未来五年房价真实涨跌",
-      "source": "腾讯新闻",
-      "date": "2026-11-24",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0zOHVlZXVtOTc4cmtFQWc2VHV4TFVXU21tS0k1SFVic0tBVnFFS1R3Mnp1ZE1iUFotb25aMjUtbVNoTG5HYUktNlR0ZGF0RFdKM3lLQk9R?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "summary": "2026-11-24 2026楼市走势已定！用租售比看懂未来五年房价真实涨跌  腾讯新闻",
-      "content": "2026-11-24 2026楼市走势已定！用租售比看懂未来五年房价真实涨跌  腾讯新闻"
-    },
-    {
-      "group": "property",
       "title": "11月第4周东莞厚街新房价格13609元/平，环比上周持平",
       "source": "房天下",
       "date": "2026-11-23",
@@ -67,30 +67,30 @@ window.NEWS_DATA = {
     },
     {
       "group": "credit",
-      "title": "首套房贷贴息落地超一月，100 万贷款最多省近 5 万，这些门槛要记牢",
-      "source": "腾讯新闻",
-      "date": "2026-11-23",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE91bGpjZ2tDa3RSX0twYkF5T0ZCeHRBVC1jMGxPWTZNMXJFZldKYnRiaWxVRmotS3g5Q1FmcWZUYkx0UTF4aWRiQnhnVlBTdDkxT0ZRWUNB?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "summary": "2026-11-23 首套房贷贴息落地超一月，100 万贷款最多省近 5 万，这些门槛要记牢  腾讯新闻",
-      "content": "2026-11-23 首套房贷贴息落地超一月，100 万贷款最多省近 5 万，这些门槛要记牢  腾讯新闻"
+      "title": "贷款市场报价利率保持稳定",
+      "source": "中国经济网",
+      "date": "2026-11-25",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE42NnY2MGpVQkRSZEVpOGdjTnhKZmU2dFJtTzFqamlRaUlCc3hqVWM1cmRiNVRZcmJBVDFJTWFCQWR4aXh0S1NPa0pZRUJxczR1RjJqbWxwVlB5RFJIejJNaGdMaHM4NVpIZDlj?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "summary": "2026-11-25 贷款市场报价利率保持稳定  中国经济网",
+      "content": "2026-11-25 贷款市场报价利率保持稳定  中国经济网"
     },
     {
       "group": "credit",
-      "title": "【读财报】三季度券商普惠金融规模稳增：中信证券、中金公司等领跑同业",
-      "source": "东方财富",
-      "date": "2026-11-27",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBoOGgycURNbTdxaEVfa055WjlKOC1CbEM2OEF4U0JJMWVCcm1aaGRlSm5HeU9PRTN3ZlROVmhfUTdYSXBCaTk0Z2E4SkpWcW1HYnZvMkE4V1FCallpM0otUC1PNUtGdw?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "summary": "2026-11-27 【读财报】三季度券商普惠金融规模稳增：中信证券、中金公司等领跑同业  东方财富",
-      "content": "2026-11-27 【读财报】三季度券商普惠金融规模稳增：中信证券、中金公司等领跑同业  东方财富"
+      "title": "2026年11月LPR保持不变！济南房价变动情况",
+      "source": "凤凰网",
+      "date": "2026-11-28",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1URXQtR0Vrc0hSMTBiUkx4VEVmZEl5ZWQ5eTdCX0JyZ0dTOTA3RkV1YmhoeWs5c0t3YWFHTHNZeFVPeExzM2laZWd0OGk?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "summary": "2026-11-28 2026年11月LPR保持不变！济南房价变动情况  凤凰网",
+      "content": "2026-11-28 2026年11月LPR保持不变！济南房价变动情况  凤凰网"
     },
     {
-      "group": "credit",
-      "title": "消费贷ABS前三季度发行量同比降两成至3119亿元，资产供给收缩或是主因",
-      "source": "财联社",
-      "date": "2026-11-17",
-      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE4ySEtZTS00b3JEdm5PS2tkaDJOTXlYZC1vTHA2a1dMbFppSnoyQWdJZzM0TWQ1UFRWcWJUb25fOVE1dGhxTGc?oc=5&hl=en-US&gl=US&ceid=US:en",
-      "summary": "2026-11-17 消费贷ABS前三季度发行量同比降两成至3119亿元，资产供给收缩或是主因  财联社电报",
-      "content": "2026-11-17 消费贷ABS前三季度发行量同比降两成至3119亿元，资产供给收缩或是主因  财联社电报"
+      "group": "property",
+      "title": "11月上半月：深圳二手房成交增长15%",
+      "source": "21世纪经济报道",
+      "date": "2026-11-16",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNR081M2g4TzlYZURUM3BpUmtVSXJFRDRLMkRNbzVaSDFLQ2ZSekNGeWlQY24zMUFaSXJxNUdobEEzNU83VTE0cHFsZl84ZmNYQ001X2hkakRCYmxIX1RMUktNLVNJYl85VkM1MHB2TXVFZk1BaDNyczA2dlNLNXREbEVHd3V0ZXRoTnk3RWJoWQ?oc=5&hl=en-US&gl=US&ceid=US:en",
+      "summary": "2026-11-16 11月上半月：深圳二手房成交增长15%  21财经",
+      "content": "2026-11-16 11月上半月：深圳二手房成交增长15%  21财经"
     }
   ]
 };
