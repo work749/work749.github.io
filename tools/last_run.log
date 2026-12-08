@@ -1,22 +1,7 @@
-WARN zhipu_search 失败(贷款市场报价利率 LPR 最新公布): HTTP Error 401: Unauthorized
-WARN zhipu_search 失败(消费贷 银行 最新政策): HTTP Error 401: Unauthorized
-WARN zhipu_search 失败(消费贷 贴息 政策): HTTP Error 401: Unauthorized
-WARN zhipu_search 失败(助贷 互联网贷款 监管 新规): HTTP Error 401: Unauthorized
-WARN zhipu_search 失败(经营贷 违规 监管 处罚): HTTP Error 401: Unauthorized
-WARN zhipu_search 失败(个人征信 央行 新规): HTTP Error 401: Unauthorized
-WARN zhipu_search 失败(普惠金融 央行 政策): HTTP Error 401: Unauthorized
-WARN zhipu_search 失败(公积金 贷款 新政): HTTP Error 401: Unauthorized
-WARN zhipu_search 失败(存量房贷利率 调整): HTTP Error 401: Unauthorized
-WARN zhipu_search 失败(房贷利率 下调 最新): HTTP Error 401: Unauthorized
-WARN zhipu_search 失败(70城房价 国家统计局): HTTP Error 401: Unauthorized
-WARN zhipu_search 失败(楼市 新政 止跌回稳): HTTP Error 401: Unauthorized
-WARN zhipu_search 失败(二手房 成交 一线城市): HTTP Error 401: Unauthorized
-WARN zhipu_search 失败(限购 放开 城市): HTTP Error 401: Unauthorized
-WARN zhipu_search 失败(保障房 政策): HTTP Error 401: Unauthorized
-WARN zhipu_search 失败(深圳 楼市 成交): HTTP Error 401: Unauthorized
-INFO: zhipu 命中 0（credit 0 / property 0）
-WARN: 主源候选不足（credit 0 / property 0），启用搜索兜底链
+INFO: eastmoney 命中 200（credit 74 / property 49）
+WARN zhipu_search 不可用(HTTP 401)，本次运行熔断、不再重试
+INFO: zhipu 命中 0（credit 74 / property 49）
 INFO: 候选 18（credit 9 / property 9）
 ERR: LLM HTTP 401: {"error":{"code":"1000","message":"身份验证失败。"}}
 WARN: LLM 未产出有效 JSON，改用本地结构化结果（不依赖大模型）
-OK: wrote 7 items, updated=2026-12-07
+OK: wrote 10 items, updated=2026-12-07
