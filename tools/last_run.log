@@ -1,7 +1,0 @@
-INFO: eastmoney 命中 200（credit 74 / property 49）
-WARN zhipu_search 不可用(HTTP 401)，本次运行熔断、不再重试
-INFO: zhipu 命中 0（credit 74 / property 49）
-INFO: 候选 18（credit 9 / property 9）
-ERR: LLM HTTP 401: {"error":{"code":"1000","message":"身份验证失败。"}}
-WARN: LLM 未产出有效 JSON，改用本地结构化结果（不依赖大模型）
-OK: wrote 10 items, updated=2026-12-07
