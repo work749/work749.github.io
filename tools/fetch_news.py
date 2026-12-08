@@ -662,6 +662,9 @@ def is_noise(x):
     # 纯术语标题（如「LPR利率」），没有事件信息
     if re.fullmatch(r"(LPR|MLF|LPR利率|贷款市场报价利率|房贷利率|利率|公积金|征信)[:：]?", t.strip()):
         return True
+    # 股市/基金行情（ETF 涨跌、吸金、涨停等），与助贷/楼市无关
+    if re.search(r"(ETF|基金|涨停|跌停|涨超|跌幅|涨幅|吸金|逆市|指数涨|概念股)", t):
+        return True
     if "经营" in t and "管理" in t:  # 经营/管理自嗨软文，非楼市新闻
         return True
     if t.strip() in ("深圳政府在线", "自然人电子税务局", "中国政府网", "首页"):
