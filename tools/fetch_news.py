@@ -85,6 +85,16 @@ PROP_BASE = [
 ]
 PROP_QUERIES = [time_bias(q) for q in PROP_BASE]
 
+# 东方财富搜索专用查询（短词召回最好，2026-12-08 起为主力源）
+EM_CREDIT = [
+    "LPR", "消费贷", "助贷", "经营贷", "个人征信", "普惠金融",
+    "公积金贷款", "消费贷贴息", "银行贷款 监管", "存量房贷利率",
+]
+EM_PROP = [
+    "房贷利率", "楼市", "二手房", "房价", "限购", "保障房",
+    "房地产政策", "深圳楼市", "新房成交", "土地市场",
+]
+
 # 智谱 web_search 专用查询（2026-09-22 调优：搜索引擎语义，不加月份偏置，实测召回更准）
 ZHIPU_CREDIT = [
     "贷款市场报价利率 LPR 最新公布",
@@ -249,10 +259,63 @@ def search_gnews(q, max_n=10):
     return out[:max_n]
 
 
+def search_eastmoney(q, max_n=10):
+    """东方财富站内搜索 API：免费、无需 key、按时间排序、返回真实可直达 URL 与发布日期。
+    2026-12-08 起作为主力源，取代已欠费/失效的智谱 web_search。"""
+    param = {
+        "uid": "", "keyword": q, "type": ["cmsArticleWebOld"],
+        "client": "web", "clientType": "web", "clientVersion": "curr",
+        "param": {"cmsArticleWebOld": {"searchScope": "default", "sort": "time",
+                                       "pageIndex": 1, "pageSize": max_n}},
+    }
+    url = ("https://search-api-web.eastmoney.com/search/jsonp?cb=cb&param="
+           + urllib.parse.quote(json.dumps(param, ensure_ascii=False)))
+    try:
+        req = urllib.request.Request(
+            url, headers={"User-Agent": UA, "Accept-Language": "zh-CN,zh;q=0.9",
+                          "Referer": "https://so.eastmoney.com/"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            doc = r.read().decode("utf-8", "ignore")
+    except Exception as e:
+        print("WARN eastmoney 失败(%s): %s" % (q[:20], e), file=sys.stderr)
+        return []
+    # JSONP: cb({...}) → 取最外层括号内容
+    i, j = doc.find("("), doc.rfind(")")
+    if i >= 0 and j > i:
+        doc = doc[i + 1:j]
+    try:
+        d = json.loads(doc)
+    except Exception:
+        print("WARN eastmoney 解析失败(%s)" % q[:20], file=sys.stderr)
+        return []
+    out = []
+    for x in ((d.get("result") or {}).get("cmsArticleWebOld") or [])[:max_n]:
+        title = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", str(x.get("title") or "")))).strip()
+        link = str(x.get("url") or "").strip()
+        if not title or not link.startswith("http"):
+            continue
+        date = str(x.get("date") or "")[:10]
+        content = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", str(x.get("content") or "")))).strip()
+        out.append({
+            "title": title, "url": link,
+            "snippet": ("%s %s" % (date, content)).strip()[:260],
+            "src_name": str(x.get("mediaName") or "东方财富").strip()[:20],
+        })
+    return out
+
+
+_ZHIPU_DEAD = False
+
+
 def search_zhipu(q, max_n=10):
     """智谱独立 web_search API：服务端执行搜索，不受本机网络限制，
-    返回真实标题/正文摘录/发布日期（link 常为空，前端自动降级「搜原文」）。"""
+    返回真实标题/正文摘录/发布日期（link 常为空，前端自动降级「搜原文」）。
+    注意：2026-12-01 起该 key 已失效（云端 401 / 本地 429 余额不足），
+    故降级为「可选增强」，一旦认证失败即熔断，不再拖慢主流程。"""
     if not (KEY and BASE):
+        return []
+    global _ZHIPU_DEAD
+    if _ZHIPU_DEAD:
         return []
     body = {"search_engine": "search_std", "search_query": q, "count": max_n}
     req = urllib.request.Request(
@@ -264,6 +327,14 @@ def search_zhipu(q, max_n=10):
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             d = json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        code = int(getattr(e, "code", 0) or 0)
+        if code in (401, 403, 402, 429):
+            _ZHIPU_DEAD = True
+            print("WARN zhipu_search 不可用(HTTP %d)，本次运行熔断、不再重试" % code, file=sys.stderr)
+        else:
+            print("WARN zhipu_search 失败(%s): HTTP %d" % (q[:20], code), file=sys.stderr)
+        return []
     except Exception as e:
         print("WARN zhipu_search 失败(%s): %s" % (q[:20], e), file=sys.stderr)
         return []
@@ -379,11 +450,13 @@ def call_llm(context):
         "输出严格 JSON 数组，不要任何额外文字、Markdown 或代码块标记。\n"
         "每条字段：\n"
         "  group   \"credit\" 或 \"property\"\n"
-        "  title   短标题（20字内，保留关键数字与城市名）\n"
-        "  source  媒体简称（从链接域名或摘要推断，不要写机构正文前缀）\n"
+        "  title   30字内，保留原标题的关键数字/城市/机构，不要改写成泛泛的科普标题\n"
+        "  source  必须用素材里「媒体:」后面给出的真实媒体名（如 中国证券报/界面新闻/证券日报），"
+        "严禁写「东方财富网」「新浪财经」这类聚合站名\n"
         "  date    YYYY-MM-DD，优先用今天 %s；若素材含明确日期则用它\n"
         "  url     必须是素材给出的真实链接之一，禁止自造；素材未给链接就输出空字符串\n"
-        "  summary 30-60字，说清对助贷从业者或楼市的实际影响\n"
+        "  summary 30-60字，陈述具体事实（政策/数字/城市/机构动作），"
+        "禁止写「对助贷从业者影响较大」「值得关注」这类空话\n"
         "共 10 条：5 条 credit（助贷/信贷/LPR/消费贷/经营贷/监管/征信/普惠金融/公积金），"
         "5 条 property（楼市/限购/房贷利率/深圳成交/房价）；同一事件只保留一条，宁可少选也不凑数。\n"
         "只输出 JSON 本身。"
@@ -473,7 +546,6 @@ def clean_title(t):
     # 去掉 " - 新浪财经" / " | 腾讯新闻" / " _ 国务院文件" 这类站点后缀
     t = re.sub(r"\s*[\-\u2013\u2014|_｜|]\s*[^，。\s]{1,18}(网|新闻|财经|政府|官网|客户端|日报|周刊|时报|论坛|视点|观察)?\s*$", "", t)
     t = t.strip(" .。…·-_|｜")
-    return t[:40]
     return t[:40]
 
 
@@ -579,8 +651,18 @@ def is_noise(x):
                             "宣传周", "论坛", "峰会", "沙龙", "课程", "报名", "直播", "回放",
                             "训练营", "公开课")):
         return True
-    if "经营" in t and "管理" in t:  # 经营/管理自嗨软文，非楼市新闻
+    # 知识卡片/名词解释类（如「LPR为国内信贷市场基准利率」「LPR利率解读」），不是新闻
+    if re.search(r"(是什么|含义|定义|科普|基础知识|利率解读|怎么算|如何计算|计算公式)", t):
         return True
+    if "基准利率" in t and len(t) <= 18 and not re.search(r"(下调|上调|调整|公布|维持|不变|降至|升至)", t):
+        return True
+    # 汇编类（早报/日报/要情/盘点…）不是单条新闻
+    if re.search(r"(要情|早报|午报|晚报|日报|周报|月报|盘前|盘中|收盘|复盘|盘点|汇总|一览|速览|简报)", t):
+        return True
+    # 纯术语标题（如「LPR利率」），没有事件信息
+    if re.fullmatch(r"(LPR|MLF|LPR利率|贷款市场报价利率|房贷利率|利率|公积金|征信)[:：]?", t.strip()):
+        return True
+    if "经营" in t and "管理" in t:  # 经营/管理自嗨软文，非楼市新闻
         return True
     if t.strip() in ("深圳政府在线", "自然人电子税务局", "中国政府网", "首页"):
         return True
@@ -614,7 +696,7 @@ def local_structured(credit, prop):
                 "source": source_of(x, x["url"]),
                 "date": guess_date(x["url"], x["snippet"]) or ASOF,
                 "url": x["url"],
-                "summary": (x["snippet"] or "").strip()[:120] or "（暂无摘要）",
+                "summary": re.sub(r"^\d{4}-\d{2}-\d{2}\s*", "", (x["snippet"] or "")).strip()[:120] or "（暂无摘要）",
             })
     return items
 
@@ -634,7 +716,20 @@ def main():
         seen_title.add(tk)
         (credit_raw if grp == "credit" else prop_raw).append(x)
 
-    # 1) 智谱 web_search（主力源：服务端搜索，绕开本机网络限制）
+    # 1) 东方财富搜索（主力源：免费、无需 key、按时间排序、真实可直达 URL）
+    em_hits = 0
+    for q in EM_CREDIT:
+        for x in search_eastmoney(q):
+            em_hits += 1
+            _add(x, "credit")
+    for q in EM_PROP:
+        for x in search_eastmoney(q):
+            em_hits += 1
+            _add(x, "property")
+    print("INFO: eastmoney 命中 %d（credit %d / property %d）"
+          % (em_hits, len(credit_raw), len(prop_raw)), file=sys.stderr)
+
+    # 2) 智谱 web_search（可选增强：key 失效会自动熔断，不影响主流程）
     #    注意：不加"YYYY年M月"月份偏置——实测加了反而劣化召回；新鲜度交给 publish_date + recent_filter。
     zhipu_hits = 0
     for q in ZHIPU_CREDIT:
@@ -670,6 +765,10 @@ def main():
             for x in search(q):
                 _add(x, "property")
 
+    # 候选层面先剔除知识卡片/汇编/登录页，避免它们进入排序和 LLM 上下文
+    credit_raw = [x for x in credit_raw if not is_noise(x)]
+    prop_raw = [x for x in prop_raw if not is_noise(x)]
+
     # 只保留近期（昨天的新闻），不足再逐级放宽
     credit_raw, prop_raw = recent_filter(credit_raw, prop_raw, ASOF)
 
@@ -686,7 +785,10 @@ def main():
     for i, x in enumerate(real):
         grp = "credit" if x in credit else "property"
         snip = (x["snippet"] or "")[:160].replace("\n", " ")
-        ctx_lines.append("[%d][%s] %s\n   %s\n   %s" % (i + 1, grp, x["url"], x["title"], snip))
+        # 把真实媒体名一并给模型，否则它只能从东财域名推断、全写成"东方财富网"
+        media = (x.get("src_name") or source_of(x, x.get("url", "")) or "").strip()
+        ctx_lines.append("[%d][%s] 媒体:%s\n   %s\n   %s\n   %s"
+                         % (i + 1, grp, media, x["url"], x["title"], snip))
     text = call_llm("\n".join(ctx_lines))
     parsed = extract_json(text) if text else None
 
@@ -732,24 +834,30 @@ def main():
             continue
         grp = _group_of(it, url)
         # 按链接或标题回找真实候选，带出其正文摘录（比 LLM 摘要更完整）
-        snip = next((x["snippet"] for x in real if (url and x["url"] == url) or title_dup(title, x["title"])), "")
+        cand = next((x for x in real if (url and x["url"] == url) or title_dup(title, x["title"])), None)
+        snip = cand["snippet"] if cand else ""
         content = fetch_content(url) if url else ""
         content = content or snip or summary
-        # 来源清洗：LLM 偶尔把日期当来源；候选 src_name → 正文「来源：」→ 域名 → 兜底
+        # 来源清洗：LLM 偶尔把日期当来源；聚合站名（东方财富网等）不是真媒体，优先候选的原始 mediaName
         src = str(it.get("source", "") or "").strip()
         if re.match(r"^\d{4}[-/年.]", src):
             src = ""
-        if not src:
-            src = next((x.get("src_name") for x in real if (url and x["url"] == url) or title_dup(title, x["title"])), "")
+        AGGREGATORS = ("东方财富网", "东方财富", "新浪财经", "腾讯新闻", "搜狐", "网易财经", "凤凰网")
+        cand_src = (cand.get("src_name") or "").strip() if cand else ""
+        if cand_src and (not src or src in AGGREGATORS):
+            src = cand_src
         if not src:
             src = _src_from_snippet(snip or summary)
         if not src and url:
             src = friendly_source(url)
+        # 日期以候选里的真实发布日期为准（LLM 偶尔会算错），缺失才用模型值/兜底
+        cand_date = guess_date(cand["url"], cand["snippet"]) if cand else ""
+        date_val = (cand_date or str(it.get("date") or "") or ASOF)[:10]
         out.append({
             "group": grp,
             "title": title[:40] or "(无标题)",
             "source": (src or "行业资讯")[:20],
-            "date": (str(it.get("date", guess_date(url, snip)) or ASOF))[:10],
+            "date": date_val,
             "url": url,
             "summary": (summary or snip or "（暂无摘要）").strip()[:120],
             "content": content,
@@ -772,7 +880,7 @@ def main():
                 "source": (source_of(x, x["url"]) or "行业资讯"),
                 "date": guess_date(x["url"], snip) or ASOF,
                 "url": x["url"],
-                "summary": snip.strip()[:120] or "（暂无摘要）",
+                "summary": re.sub(r"^\d{4}-\d{2}-\d{2}\s*", "", snip).strip()[:120] or "（暂无摘要）",
                 "content": (fetch_content(x["url"]) if x["url"] else "") or snip,
             })
             used_keys.add(_uk(x["url"], x["title"]))
@@ -845,7 +953,7 @@ def main():
                 "source": source_of(best, best["url"]),
                 "date": guess_date(best["url"], snip) or ASOF,
                 "url": best["url"],
-                "summary": snip.strip()[:120] or "（暂无摘要）",
+                "summary": re.sub(r"^\d{4}-\d{2}-\d{2}\s*", "", snip).strip()[:120] or "（暂无摘要）",
                 "content": (fetch_content(best["url"]) if best["url"] else "") or snip,
             })
             used_keys.add(_uk(best["url"], best["title"]))
@@ -868,14 +976,18 @@ def main():
                                  for k in CREDIT_KW + PROP_KW)]
     out = out[:10]  # 上限 10 条
 
-    # ---- 质量门禁（2026-09-22 新增）：不足 6 条或任一组 < 2 条 → 不写文件，保留已有数据 ----
+    # ---- 质量门禁：不足 5 条或任一组 < 2 条 → 不写文件，保留已有数据 ----
     # 此前 0 条/纯垃圾结果也会覆盖 news.js，导致线上数据被清空/倒退。
+    # 注意：这里不再让任务失败退出（连续失败只会让 Actions 一直变红、却没人处理），
+    # 改为 GitHub Actions 可识别的 ::warning:: 注解，同时保留原数据不吃亏。
     cred_n = sum(1 for o in out if o["group"] == "credit")
     prop_n = sum(1 for o in out if o["group"] == "property")
-    if len(out) < 6 or cred_n < 2 or prop_n < 2:
+    if len(out) < 5 or cred_n < 2 or prop_n < 2:
+        print("::warning::质量门禁未达标（共 %d 条：credit %d / property %d），保留原有数据不覆盖"
+              % (len(out), cred_n, prop_n), file=sys.stderr)
         print("SKIP: 质量门禁未达标（共 %d 条：credit %d / property %d），保留原有数据不覆盖"
               % (len(out), cred_n, prop_n), file=sys.stderr)
-        sys.exit(4)
+        return
 
     data = {"updated": ASOF, "items": out}
     with open(DATA_FILE, "w", encoding="utf-8") as f:

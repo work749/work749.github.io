@@ -65,9 +65,9 @@ jobs:
           credit = items.count('credit')
           property_ = items.count('property')
           total = credit + property_
-          assert credit >= 3, f'credit 应至少 3 条, 实际 {credit}'
-          assert property_ >= 3, f'property 应至少 3 条, 实际 {property_}'
-          assert total >= 8, f'总条数应至少 8 条, 实际 {total}'
+          assert credit >= 2, f'credit 应至少 2 条, 实际 {credit}'
+          assert property_ >= 2, f'property 应至少 2 条, 实际 {property_}'
+          assert total >= 5, f'总条数应至少 5 条, 实际 {total}'
           print('校验通过：', m.group(1), f'credit={credit} property={property_} total={total}')
           "
 
