@@ -10,6 +10,12 @@ on:
   workflow_dispatch:
   # 允许从 API 触发（未来扩展）
   repository_dispatch:
+  # 临时诊断：推送脚本/流程改动时触发一次真实云端抓取（仅监听这两个文件，
+  # news.js 的提交不会命中，无死循环）。诊断完成后移除。
+  push:
+    paths:
+      - 'tools/fetch_news.py'
+      - '.github/workflows/daily-news.yml'
 
 # 防并发：上一次还没跑完就不开新跑
 concurrency:
@@ -36,13 +42,18 @@ jobs:
           python-version: '3.11'
 
       - name: 抓取并写入 news.js
+        id: fetch
+        continue-on-error: true
         env:
           ZXM_API_KEY: ${{ secrets.ZXM_API_KEY }}
           ZXM_BASE_URL: ${{ secrets.ZXM_BASE_URL }}
           ZXM_MODEL: ${{ secrets.ZXM_MODEL }}
-        run: python tools/fetch_news.py
+        run: |
+          set -o pipefail
+          python tools/fetch_news.py 2>&1 | tee tools/last_run.log
 
       - name: 校验输出
+        if: always()
         continue-on-error: true
         run: |
           python -c "
@@ -71,4 +82,18 @@ jobs:
           git add js/data/news.js
           today=$(date -u +%Y-%m-%d)
           git commit -m "每日要闻更新 ${today}"
+          git push
+
+      # 临时诊断：把本次运行日志提交回仓库（失败也能看到原因）。诊断完移除。
+      - name: 回传诊断日志
+        if: always()
+        run: |
+          git config user.name "zxm-bot"
+          git config user.email "zxm-bot@users.noreply.github.com"
+          git add -f tools/last_run.log
+          if git diff --cached --quiet; then
+            echo "日志无变化"
+            exit 0
+          fi
+          git commit -m "诊断日志 $(date -u +%Y-%m-%dT%H:%M)"
           git push
